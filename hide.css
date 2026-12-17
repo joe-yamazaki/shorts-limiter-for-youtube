@@ -1,0 +1,39 @@
+/* ショート制限 for YouTube — ショート関連の表示を隠す
+   YouTubeの画面構成変更で効かなくなることがあるため、定期的に実機確認する */
+
+/* ホーム・登録チャンネル・検索のショート棚 */
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts],
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+grid-shelf-view-model:has(a[href^="/shorts/"]),
+ytm-shorts-lockup-view-model,
+ytm-shorts-lockup-view-model-v2,
+
+/* 一覧に混ざる個別のショート */
+ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+ytd-video-renderer:has(a[href^="/shorts/"]),
+ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+yt-lockup-view-model:has(a[href^="/shorts/"]),
+
+/* 左メニュー（通常・縮小表示） */
+ytd-guide-entry-renderer:has(a[title="ショート"]),
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer[aria-label="ショート"],
+ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+
+/* チャンネルページの「ショート」タブ */
+yt-tab-shape[tab-title="ショート"],
+yt-tab-shape[tab-title="Shorts"],
+
+/* 検索結果の絞り込みチップ */
+yt-chip-cloud-chip-renderer:has(yt-formatted-string[title="ショート"]),
+
+/* モバイル版（m.youtube.com） */
+ytm-reel-shelf-renderer,
+ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+ytm-rich-item-renderer:has(a[href^="/shorts/"]),
+ytm-video-with-context-renderer:has(a[href^="/shorts/"]) {
+  display: none !important;
+}

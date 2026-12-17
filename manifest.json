@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "ショート制限 for YouTube",
+  "version": "1.0.0",
+  "description": "YouTubeショートの一覧を非表示にし、ショート動画を通常の再生画面で開きます。学校の端末での一括配布を想定しています。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "105",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://youtube.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "shorts_redirect", "enabled": true, "path": "rules.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "css": ["hide.css"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
